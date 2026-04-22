@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ARTCT | International Journal of Art, Culture & Technology</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="site-wrapper">
+        <header class="site-header">
+            <div class="container header-flex">
+                <div class="logo">
+                    <h1>ARTCT</h1>
+                    <p id="logo-sub">научный журнал по искусству, культуре и технологиям</p>
+                </div>
+                <div class="lang-switch">
+                    <button class="lang-btn active" data-lang="ru">РУС</button>
+                    <button class="lang-btn" data-lang="en">ENG</button>
+                </div>
+                <div class="user-actions">
+                    <button id="loginBtn" class="btn-outline"><i class="fas fa-sign-in-alt"></i> <span data-key="login">Вход</span></button>
+                    <button id="registerBtn" class="btn-outline"><i class="fas fa-user-plus"></i> <span data-key="register">Регистрация</span></button>
+                    <div id="userMenu" style="display:none;">
+                        <span id="userName"></span>
+                        <button id="logoutBtn" class="btn-small"><i class="fas fa-sign-out-alt"></i></button>
+                        <button id="mySubmissionsBtn" class="btn-small"><i class="fas fa-paper-plane"></i> <span data-key="my_submissions">Мои заявки</span></button>
+                        <button id="newSubmissionBtn" class="btn-small"><i class="fas fa-plus"></i> <span data-key="new_submission">Новая статья</span></button>
+                        <button id="adminPanelBtn" class="btn-small" style="display:none;"><i class="fas fa-shield-alt"></i> Админ панель</button>
+                    </div>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <div class="container">
+                    <ul class="nav-menu" id="navMenu">
+                        <li><button data-section="home">Главная</button></li>
+                        <li><button data-section="about">О журнале</button></li>
+                        <li><button data-section="editorial">Редакционная коллегия</button></li>
+                        <li><button data-section="authors">Для авторов</button></li>
+                        <li><button data-section="current">Текущий выпуск</button></li>
+                        <li><button data-section="archive">Архив</button></li>
+                        <li><button data-section="announcements">Объявления</button></li>
+                        <li><button data-section="search">Поиск</button></li>
+                        <li><button data-section="contacts">Контакты</button></li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+
+        <main class="container main-content">
+            <section id="home" class="section active-section">
+                <h2 data-key="home_title">Главная страница</h2>
+                <div class="journal-desc">
+                    <p data-key="journal_desc">ARTCT — научный журнал по искусству, культуре и технологиям. Публикуем оригинальные исследования с 2025 года.</p>
+                </div>
+                <div class="current-issue-preview">
+                    <h3 data-key="current_issue_label">Текущий выпуск: Vol.1 No.1 (2025)</h3>
+                    <div id="preview-articles" class="articles-list"></div>
+                </div>
+                <div class="announcements-preview">
+                    <h3 data-key="announcements_label">Объявления</h3>
+                    <div id="preview-announcements"></div>
+                </div>
+                <div class="metrics-block">
+                    <h3 data-key="metrics_title">Метрики журнала</h3>
+                    <div class="metrics-grid">
+                        <div><i class="fas fa-chart-line"></i> <span data-key="hindex">h-index (Google Scholar): ~12</span></div>
+                        <div><i class="fas fa-globe"></i> <span data-key="geo_authors">География авторов: Россия, США, Германия, Франция, Китай</span></div>
+                        <div><i class="fas fa-clock"></i> <span data-key="time_public">Время от подачи до публикации: 2-3 месяца</span></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="about" class="section">
+                <h2 data-key="about_title">О журнале</h2>
+                <div class="about-block">
+                    <h3 data-key="mission_title">Миссия</h3>
+                    <p data-key="mission_text">Продвижение исследований в искусстве и технологиях.</p>
+                    <h3 data-key="scope_title">Охват тем</h3>
+                    <p data-key="scope_text">История искусства, цифровые технологии в культуре, медиаискусство, AI и креативные индустрии.</p>
+                    <h3 data-key="policy_title">Редакционная политика</h3>
+                    <p data-key="policy_text">Открытый доступ (Open Access) под лицензией CC BY 4.0.</p>
+                    <h3 data-key="review_title">Процесс рецензирования</h3>
+                    <p data-key="review_text">Двойное слепое рецензирование в течение 14-30 дней.</p>
+                    <h3 data-key="ethics_title">Публикационная этика</h3>
+                    <p data-key="ethics_text">Следование рекомендациям COPE.</p>
+                    <h3 data-key="indexing_title">Индексация</h3>
+                    <p data-key="indexing_text">Цель: Scopus, RSCI, DOAJ. Индексируется в Google Scholar.</p>
+                </div>
+            </section>
+
+            <section id="editorial" class="section">
+                <h2 data-key="edboard_title">Редакционная коллегия</h2>
+                <div id="editorial-list" class="team-grid"></div>
+            </section>
+
+            <section id="authors" class="section">
+                <h2 data-key="authors_title">Для авторов</h2>
+                <div class="authors-guidelines">
+                    <p data-key="guide_text"><strong>Руководство по подаче статей:</strong> объём 5000-8000 слов, стиль APA 7.</p>
+                    <button id="downloadTemplateBtn" class="btn-template"><i class="fas fa-download"></i> <span data-key="download_template">Скачать шаблон (DOCX)</span></button>
+                    <p data-key="submission_process"><strong>Процесс подачи:</strong> онлайн через OJS.</p>
+                    <p data-key="apc"><strong>Плата за публикацию:</strong> отсутствует.</p>
+                    <p data-key="checklist"><strong>Чеклист:</strong> оригинальность, отсутствие плагиата.</p>
+                </div>
+            </section>
+
+            <section id="current" class="section">
+                <h2 data-key="current_full_title">Текущий выпуск: Vol.1 No.1 (2025)</h2>
+                <div id="current-articles" class="articles-list"></div>
+            </section>
+
+            <section id="archive" class="section">
+                <h2 data-key="archive_title">Архив выпусков</h2>
+                <div id="archive-content"></div>
+            </section>
+
+            <section id="announcements" class="section">
+                <h2 data-key="announcements_full">Объявления</h2>
+                <div id="announcements-list" class="announcements-container"></div>
+            </section>
+
+            <section id="search" class="section">
+                <h2 data-key="search_title">Поиск статей</h2>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Поиск по названию, автору или ключевым словам...">
+                    <button id="searchBtn"><i class="fas fa-search"></i> Найти</button>
+                </div>
+                <div id="searchResults" class="articles-list"></div>
+            </section>
+
+            <section id="contacts" class="section">
+                <h2 data-key="contacts_title">Контакты</h2>
+                <div class="contact-info">
+                    <p><i class="fas fa-envelope"></i> Email: <a href="mailto:editor@artct.ru">editor@artct.ru</a></p>
+                    <p><i class="fas fa-map-marker-alt"></i> <span data-key="address">Адрес: Москва, ул. Ленина, 1, офис 301</span></p>
+                    <p><i class="fas fa-phone"></i> <span data-key="phone">Тел.: +7 (495) 123-45-67</span></p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>© 2025 ARTCT | <span data-key="footer_license">CC BY 4.0</span></p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Модалки -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <h3>Вход</h3>
+            <input type="text" id="loginUsername" placeholder="Имя пользователя" class="modal-input">
+            <input type="password" id="loginPassword" placeholder="Пароль" class="modal-input">
+            <div class="modal-buttons">
+                <button id="doLogin" class="btn-primary">Войти</button>
+                <button onclick="hideModal('loginModal')" class="btn-secondary">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="registerModal" class="modal">
+        <div class="modal-content" style="max-width: 550px;">
+            <h3>Регистрация</h3>
+            <input type="text" id="regFirstName" placeholder="Имя *" class="modal-input">
+            <input type="text" id="regLastName" placeholder="Фамилия *" class="modal-input">
+            <input type="text" id="regOrganization" placeholder="Организация" class="modal-input">
+            <select id="regCountry" class="modal-input">
+                <option value="">Выберите страну *</option>
+                <option>Россия</option><option>США</option><option>Германия</option><option>Франция</option>
+                <option>Великобритания</option><option>Китай</option><option>Япония</option><option>Канада</option>
+            </select>
+            <input type="email" id="regEmail" placeholder="Электронная почта *" class="modal-input">
+            <input type="text" id="regUsername" placeholder="Имя пользователя *" class="modal-input">
+            <input type="password" id="regPassword" placeholder="Пароль *" class="modal-input">
+            <input type="password" id="regPasswordConfirm" placeholder="Повторите пароль *" class="modal-input">
+            <label class="checkbox-label"><input type="checkbox" id="regConsentData"> Согласие на обработку данных</label>
+            <label class="checkbox-label"><input type="checkbox" id="regConsentNotify"> Получать уведомления</label>
+            <label class="checkbox-label"><input type="checkbox" id="regConsentReview"> Запросы на рецензирование</label>
+            <div class="modal-buttons">
+                <button id="doRegister" class="btn-primary">Зарегистрироваться</button>
+                <button onclick="hideModal('registerModal')" class="btn-secondary">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="submissionModal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <h3 data-key="submit_article">Подать статью</h3>
+            <input type="text" id="subTitleRu" placeholder="Название (русский) *" class="modal-input">
+            <input type="text" id="subTitleEn" placeholder="Title (English) *" class="modal-input">
+            <input type="text" id="subAuthors" placeholder="Авторы *" class="modal-input">
+            <textarea id="subAbstractRu" placeholder="Аннотация (русский)" rows="2" class="modal-input"></textarea>
+            <textarea id="subAbstractEn" placeholder="Abstract (English)" rows="2" class="modal-input"></textarea>
+            <input type="text" id="subKeywords" placeholder="Ключевые слова" class="modal-input">
+            <label class="file-label">PDF файл <input type="file" id="subPdfFile" accept=".pdf" class="modal-input"></label>
+            <div class="modal-buttons">
+                <button id="submitSubmission" class="btn-primary">Отправить</button>
+                <button onclick="hideModal('submissionModal')" class="btn-secondary">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="userSubmissionsModal" class="modal">
+        <div class="modal-content" style="max-width: 700px;">
+            <h3>Мои заявки</h3>
+            <div id="userSubmissionsList"></div>
+            <button onclick="hideModal('userSubmissionsModal')" class="btn-secondary">Закрыть</button>
+        </div>
+    </div>
+
+    <div id="adminPanelModal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <h3>Панель администратора</h3>
+            <div id="adminSubmissionsList"></div>
+            <button onclick="resetArticlesToDefault()" class="btn-primary" style="margin-top: 15px;">Сбросить статьи (загрузить PDF из папки)</button>
+            <button onclick="hideModal('adminPanelModal')" class="btn-secondary" style="margin-top: 15px; margin-left: 10px;">Закрыть</button>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
